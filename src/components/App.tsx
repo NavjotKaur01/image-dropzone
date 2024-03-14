@@ -76,7 +76,11 @@ const ImageDropZone = forwardRef(
           {({ getRootProps, getInputProps }) => (
             <section className='drop-zone d-flex align-items-center justify-content-center text-center cursor-pointer'>
               <div {...getRootProps()} className='w-100 h-100 d-flex align-items-center justify-content-center'>
-                <input data-testid='dropZone' {...getInputProps()} />
+                <input
+                  data-testid='dropZone'
+                  {...getInputProps()}
+                  id={from === 'profilePicture' ? 'profilePicture' : from === 'businessLogo' ? 'businessLogo' : ''}
+                />
                 {paths.length ? (
                   paths.map((path) => {
                     return (
